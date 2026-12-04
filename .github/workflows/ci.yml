@@ -1,4 +1,4 @@
-# Trimmed: wheels for win_amd64 and manylinux x86_64, Python 3.12 and 3.13, with a newer LibRaw snapshot.
+# Trimmed: wheels for win_amd64, manylinux x86_64 and macOS arm64, Python 3.12 and 3.13, with a newer LibRaw snapshot.
 name: CI
 permissions: read-all
 concurrency:
@@ -27,6 +27,16 @@ jobs:
         - os-image: windows-2022
           os-name: windows
           python-arch: x86_64
+          python-version: '3.13'
+        - os-image: macos-15 # Apple Silicon
+          os-name: mac
+          macos-min-version: '11.0'
+          python-arch: arm64
+          python-version: '3.12'
+        - os-image: macos-15 # Apple Silicon
+          os-name: mac
+          macos-min-version: '11.0'
+          python-arch: arm64
           python-version: '3.13'
     runs-on: ${{ matrix.config.os-image }}
     steps:
@@ -105,6 +115,18 @@ jobs:
         - os-image: windows-2022
           os-name: windows
           python-arch: x86_64
+          python-version: '3.13'
+          numpy-version: 2.1.*
+        - os-image: macos-15 # Apple Silicon
+          os-name: mac
+          macos-min-version: '11.0'
+          python-arch: arm64
+          python-version: '3.12'
+          numpy-version: 2.0.*
+        - os-image: macos-15 # Apple Silicon
+          os-name: mac
+          macos-min-version: '11.0'
+          python-arch: arm64
           python-version: '3.13'
           numpy-version: 2.1.*
     runs-on: ${{ matrix.config.os-image }}
